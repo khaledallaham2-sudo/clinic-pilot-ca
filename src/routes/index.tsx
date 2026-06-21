@@ -8,6 +8,7 @@ import {
   PhoneMissed,
   RefreshCw,
   Sparkles,
+  Star,
   Zap,
 } from "lucide-react";
 import heroDashboard from "@/assets/hero-dashboard.jpg";
