@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import {
   Bot,
   Calendar,
@@ -7,7 +8,6 @@ import {
   PhoneMissed,
   RefreshCw,
   Sparkles,
-  Star,
   Zap,
 } from "lucide-react";
 import heroDashboard from "@/assets/hero-dashboard.jpg";
@@ -63,7 +63,7 @@ function Navbar() {
           {[
             ["Features", "#features"],
             ["Pricing", "#pricing"],
-            ["Demo", "#demo"],
+            ["Demo", "#contact"],
             ["Contact", "#contact"],
           ].map(([label, href]) => (
             <a
@@ -76,7 +76,7 @@ function Navbar() {
           ))}
         </nav>
         <Button asChild className="bg-gradient-brand text-white shadow-soft hover:opacity-95">
-          <a href="#demo">Book a Demo</a>
+          <a href="#contact">Book a Demo</a>
         </Button>
       </div>
     </header>
@@ -106,7 +106,7 @@ function Hero() {
               size="lg"
               className="bg-gradient-brand text-white shadow-soft hover:opacity-95"
             >
-              <a href="#demo">Book a Demo</a>
+              <a href="#contact">Book a Demo</a>
             </Button>
             <Button asChild size="lg" variant="outline" className="border-border">
               <a href="#how">See How It Works</a>
@@ -114,7 +114,7 @@ function Hero() {
           </div>
           <div className="mt-8 flex items-center gap-6 text-xs text-muted-foreground">
             <div className="flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-[color:var(--teal)]" /> HIPAA-aware
+              <CheckCircle2 className="h-4 w-4 text-[color:var(--teal)]" /> PIPEDA-compliant
             </div>
             <div className="flex items-center gap-1.5">
               <CheckCircle2 className="h-4 w-4 text-[color:var(--teal)]" /> 24-hour setup
@@ -140,21 +140,22 @@ function Hero() {
 }
 
 function TrustBar() {
-  const logos = ["BrightSmile Co", "DentaCare", "Pearl & Co", "OrthoWorks", "Lumen Dental"];
+  const badges = ["Works with any phone system", "SMS-first", "Live in 24 hours", "Cancel anytime"];
   return (
     <section className="border-y border-border/60 bg-sky-soft/40 py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <p className="text-center text-xs font-semibold uppercase tracking-widest text-muted-foreground">
           Built for modern dental clinics
         </p>
-        <div className="mt-6 grid grid-cols-2 items-center gap-6 sm:grid-cols-3 md:grid-cols-5">
-          {logos.map((l) => (
-            <div
-              key={l}
-              className="text-center text-sm font-semibold tracking-tight text-muted-foreground/70 transition-colors hover:text-foreground"
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          {badges.map((b) => (
+            <span
+              key={b}
+              className="inline-flex items-center rounded-full border border-border bg-white/70 px-4 py-2 text-sm font-medium text-muted-foreground shadow-sm"
             >
-              {l}
-            </div>
+              <CheckCircle2 className="mr-2 h-4 w-4 text-[color:var(--teal)]" />
+              {b}
+            </span>
           ))}
         </div>
       </div>
@@ -166,7 +167,7 @@ function Stats() {
   const stats = [
     { stat: "30%", label: "of calls to dental offices go unanswered", solve: "We catch them all." },
     { stat: "85%", label: "of patients prefer SMS over phone calls", solve: "We text them instantly." },
-    { stat: "$500+", label: "in lost revenue from one missed call", solve: "We recover it automatically." },
+    { stat: "24/7", label: "Every missed call is a potential lost patient", solve: "We text them back instantly, 24/7." },
   ];
   return (
     <section className="py-20">
@@ -184,6 +185,9 @@ function Stats() {
           </div>
         ))}
       </div>
+      <p className="mx-auto mt-8 max-w-7xl px-4 text-center text-xs text-muted-foreground sm:px-6 lg:px-8">
+        Industry estimates — your results will vary by practice.
+      </p>
     </section>
   );
 }
@@ -283,7 +287,7 @@ function Pricing() {
   const plans = [
     {
       name: "Starter",
-      price: "$199",
+      price: "$199 CAD",
       featured: false,
       features: [
         "Missed Call Auto-Reply",
@@ -294,7 +298,7 @@ function Pricing() {
     },
     {
       name: "Pro",
-      price: "$399",
+      price: "$399 CAD",
       featured: true,
       features: [
         "Everything in Starter, plus:",
@@ -356,7 +360,7 @@ function Pricing() {
                 }
                 variant={p.featured ? "default" : "outline"}
               >
-                <a href="#demo">Book a Demo</a>
+                <a href="#contact">Book a Demo</a>
               </Button>
             </div>
           ))}
@@ -365,7 +369,7 @@ function Pricing() {
           <div className="flex flex-col items-center justify-center gap-2 sm:flex-row sm:gap-4">
             <Zap className="h-5 w-5 text-[color:var(--brand)]" />
             <p className="text-sm">
-              <span className="font-semibold text-foreground">One-time Setup Fee: $499 — </span>
+              <span className="font-semibold text-foreground">One-time Setup Fee: $499 CAD one-time — </span>
               <span className="text-muted-foreground">
                 Full onboarding, customization, and integration with your existing systems.
               </span>
@@ -377,52 +381,37 @@ function Pricing() {
   );
 }
 
-function Testimonials() {
-  const quotes = [
-    {
-      q: "We stopped missing after-hours calls immediately. The ROI was obvious in week one.",
-      a: "Dr. Patel",
-      c: "Austin Family Dental",
-    },
-    {
-      q: "Our Google reviews tripled in two months.",
-      a: "Dr. Chen",
-      c: "Smile Clinic",
-    },
-    {
-      q: "No-shows dropped by half. This pays for itself.",
-      a: "Dr. Morales",
-      c: "Denver Orthodontics",
-    },
-  ];
+function FounderPromise() {
   return (
     <section className="py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-            Loved by clinics across the country
+            Why dental clinics choose ClinicPilot
           </h2>
         </div>
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
-          {quotes.map((t) => (
-            <figure
-              key={t.a}
-              className="rounded-2xl border border-border bg-card p-7 shadow-card transition-all hover:-translate-y-1 hover:shadow-soft"
-            >
-              <div className="flex gap-0.5 text-[color:var(--brand)]">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-current" />
-                ))}
-              </div>
-              <blockquote className="mt-4 text-base leading-relaxed text-foreground">
-                "{t.q}"
-              </blockquote>
-              <figcaption className="mt-5 text-sm">
-                <div className="font-semibold text-foreground">{t.a}</div>
-                <div className="text-muted-foreground">{t.c}</div>
-              </figcaption>
-            </figure>
-          ))}
+        <div className="mx-auto mt-14 max-w-3xl rounded-2xl border border-border bg-card p-8 shadow-card sm:p-12">
+          <div className="text-center">
+            <h3 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+              Built by an automation specialist,{" "}
+              <span className="text-gradient-brand">not an agency.</span>
+            </h3>
+            <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">
+              Hi, I'm the founder of ClinicPilot. I built this platform hands-on to solve the exact
+              problems I saw Canadian dental clinics struggling with: missed calls, no-shows, and
+              follow-ups falling through the cracks. You get direct support from me, not a rotating
+              account manager.
+            </p>
+            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
+              We're onboarding our first Canadian clinics now — early partners get founder-level
+              support and locked-in pricing.
+            </p>
+            <div className="mt-8">
+              <Button asChild className="bg-gradient-brand text-white shadow-soft hover:opacity-95">
+                <a href="#contact">Book Your Free Demo</a>
+              </Button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -430,9 +419,23 @@ function Testimonials() {
 }
 
 function FinalCTA() {
+  const [form, setForm] = useState({ name: "", clinic: "", email: "", phone: "" });
+  const [touched, setTouched] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setTouched(true);
+    if (!form.name.trim() || !form.clinic.trim() || !form.email.trim()) return;
+    const subject = encodeURIComponent(`Demo request from ${form.name} at ${form.clinic}`);
+    const body = encodeURIComponent(
+      `Hi,\n\nI'd like to book a ClinicPilot demo.\n\nName: ${form.name}\nClinic: ${form.clinic}\nEmail: ${form.email}\nPhone: ${form.phone || "Not provided"}\n\nThanks,\n${form.name}`
+    );
+    window.location.href = `mailto:hello@clinic-pilot.ca?subject=${subject}&body=${body}`;
+  };
+
   return (
-    <section id="demo" className="px-4 pb-24 sm:px-6 lg:px-8">
-      <div className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-gradient-brand p-12 text-center shadow-glow sm:p-16">
+    <section id="contact" className="px-4 pb-24 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-3xl overflow-hidden rounded-3xl bg-gradient-brand p-10 shadow-glow sm:p-16">
         <div className="absolute inset-0 opacity-20 [background:radial-gradient(circle_at_20%_20%,white,transparent_40%),radial-gradient(circle_at_80%_80%,white,transparent_40%)]" />
         <div className="relative">
           <MessageSquare className="mx-auto h-10 w-10 text-white/90" />
@@ -442,13 +445,80 @@ function FinalCTA() {
           <p className="mx-auto mt-4 max-w-xl text-white/90">
             Book a 15-minute demo. We'll show you exactly how ClinicPilot works with your clinic.
           </p>
-          <Button
-            asChild
-            size="lg"
-            className="mt-8 bg-white text-[color:var(--brand)] hover:bg-white/90"
-          >
-            <a href="#contact">Book Your Free Demo</a>
-          </Button>
+
+          <form onSubmit={handleSubmit} className="mx-auto mt-8 max-w-xl space-y-4 text-left" noValidate>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="name" className="block text-sm font-medium text-white/90">
+                  Your name
+                </label>
+                <input
+                  id="name"
+                  type="text"
+                  required
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  className="mt-1 w-full rounded-xl border border-white/30 bg-white/90 px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-white focus:outline-none focus:ring-2 focus:ring-white/50"
+                  placeholder="Dr. Jane Doe"
+                />
+              </div>
+              <div>
+                <label htmlFor="clinic" className="block text-sm font-medium text-white/90">
+                  Clinic name
+                </label>
+                <input
+                  id="clinic"
+                  type="text"
+                  required
+                  value={form.clinic}
+                  onChange={(e) => setForm({ ...form, clinic: e.target.value })}
+                  className="mt-1 w-full rounded-xl border border-white/30 bg-white/90 px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-white focus:outline-none focus:ring-2 focus:ring-white/50"
+                  placeholder="Maple Dental"
+                />
+              </div>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="email" className="block text-sm font-medium text-white/90">
+                  Email
+                </label>
+                <input
+                  id="email"
+                  type="email"
+                  required
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  className="mt-1 w-full rounded-xl border border-white/30 bg-white/90 px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-white focus:outline-none focus:ring-ring-2 focus:ring-white/50"
+                  placeholder="jane@mapledental.ca"
+                />
+              </div>
+              <div>
+                <label htmlFor="phone" className="block text-sm font-medium text-white/90">
+                  Phone
+                </label>
+                <input
+                  id="phone"
+                  type="tel"
+                  value={form.phone}
+                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                  className="mt-1 w-full rounded-xl border border-white/30 bg-white/90 px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-white focus:outline-none focus:ring-2 focus:ring-white/50"
+                  placeholder="(555) 123-4567"
+                />
+              </div>
+            </div>
+            <Button
+              type="submit"
+              size="lg"
+              className="mt-2 w-full bg-white text-[color:var(--brand)] hover:bg-white/90"
+            >
+              Send Demo Request
+            </Button>
+            {touched && (!form.name.trim() || !form.clinic.trim() || !form.email.trim()) && (
+              <p className="text-center text-sm text-white/90">
+                Please fill in your name, clinic name, and email.
+              </p>
+            )}
+          </form>
         </div>
       </div>
     </section>
@@ -457,7 +527,7 @@ function FinalCTA() {
 
 function Footer() {
   return (
-    <footer id="contact" className="border-t border-border bg-sky-soft/40">
+    <footer className="border-t border-border bg-sky-soft/40">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-2 lg:px-8">
         <div>
           <div className="flex items-center gap-2">
@@ -469,13 +539,18 @@ function Footer() {
           </p>
         </div>
         <nav className="flex flex-wrap items-start gap-x-8 gap-y-3 md:justify-end">
-          {["Features", "Pricing", "Contact", "Privacy Policy"].map((l) => (
+          {[
+            ["Features", "#features"],
+            ["Pricing", "#pricing"],
+            ["Contact", "#contact"],
+            ["Privacy Policy", "#"],
+          ].map(([label, href]) => (
             <a
-              key={l}
-              href="#"
+              key={label}
+              href={href}
               className="text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
-              {l}
+              {label}
             </a>
           ))}
         </nav>
@@ -500,7 +575,7 @@ function Landing() {
         <Features />
         <HowItWorks />
         <Pricing />
-        <Testimonials />
+        <FounderPromise />
         <FinalCTA />
       </main>
       <Footer />
