@@ -489,7 +489,7 @@ function FinalCTA() {
                   required
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="mt-1 w-full rounded-xl border border-white/30 bg-white/90 px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-white focus:outline-none focus:ring-ring-2 focus:ring-white/50"
+                  className="mt-1 w-full rounded-xl border border-white/30 bg-white/90 px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-white focus:outline-none focus:ring-2 focus:ring-white/50"
                   placeholder="jane@mapledental.ca"
                 />
               </div>
