@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import heroDashboard from "@/assets/hero-dashboard.jpg";
 import { Button } from "@/components/ui/button";
+import { CinematicIntro } from "@/components/CinematicIntro";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -86,17 +87,16 @@ function Navbar() {
 
 function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden bg-gradient-hero">
+    <section id="sales" className="relative overflow-hidden bg-gradient-hero scroll-mt-16">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:gap-8 lg:px-8 lg:py-28">
         <div className="flex flex-col justify-center animate-fade-up">
           <span className="mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-border bg-white/70 px-3 py-1 text-xs font-medium text-muted-foreground shadow-sm backdrop-blur">
             <Sparkles className="h-3.5 w-3.5 text-[color:var(--brand)]" />
             AI automation for dental practices
           </span>
-          <h1 className="text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl">
-            Turn Missed Calls Into{" "}
-            <span className="text-gradient-brand">Booked Appointments</span>
-          </h1>
+          <h2 className="text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl">
+            Turn Missed Calls Into <span className="text-gradient-brand">Booked Appointments</span>
+          </h2>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
             AI-powered automation that grows your dental practice on autopilot — 24/7 patient
             engagement, fewer no-shows, more 5-star reviews.
@@ -167,8 +167,16 @@ function TrustBar() {
 function Stats() {
   const stats = [
     { stat: "30%", label: "of calls to dental offices go unanswered", solve: "We catch them all." },
-    { stat: "85%", label: "of patients prefer SMS over phone calls", solve: "We text them instantly." },
-    { stat: "24/7", label: "Every missed call is a potential lost patient", solve: "We text them back instantly, 24/7." },
+    {
+      stat: "85%",
+      label: "of patients prefer SMS over phone calls",
+      solve: "We text them instantly.",
+    },
+    {
+      stat: "24/7",
+      label: "Every missed call is a potential lost patient",
+      solve: "We text them back instantly, 24/7.",
+    },
   ];
   return (
     <section className="py-20">
@@ -229,7 +237,8 @@ function Features() {
             Every patient touchpoint, <span className="text-gradient-brand">automated</span>
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Five tools working together to fill your schedule, delight patients, and grow your reviews.
+            Five tools working together to fill your schedule, delight patients, and grow your
+            reviews.
           </p>
         </div>
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -253,8 +262,16 @@ function Features() {
 
 function HowItWorks() {
   const steps = [
-    { n: "01", title: "Connect", desc: "We integrate with your phone system and calendar in 24 hours." },
-    { n: "02", title: "Customize", desc: "We tailor scripts, timing, and workflows to your practice." },
+    {
+      n: "01",
+      title: "Connect",
+      desc: "We integrate with your phone system and calendar in 24 hours.",
+    },
+    {
+      n: "02",
+      title: "Customize",
+      desc: "We tailor scripts, timing, and workflows to your practice.",
+    },
     { n: "03", title: "Grow", desc: "Watch no-shows drop, reviews climb, and schedules fill up." },
   ];
   return (
@@ -355,9 +372,7 @@ function Pricing() {
                 asChild
                 className={
                   "mt-8 w-full " +
-                  (p.featured
-                    ? "bg-gradient-brand text-white shadow-soft hover:opacity-95"
-                    : "")
+                  (p.featured ? "bg-gradient-brand text-white shadow-soft hover:opacity-95" : "")
                 }
                 variant={p.featured ? "default" : "outline"}
               >
@@ -370,7 +385,9 @@ function Pricing() {
           <div className="flex flex-col items-center justify-center gap-2 sm:flex-row sm:gap-4">
             <Zap className="h-5 w-5 text-[color:var(--brand)]" />
             <p className="text-sm">
-              <span className="font-semibold text-foreground">One-time Setup Fee: $499 CAD one-time — </span>
+              <span className="font-semibold text-foreground">
+                One-time Setup Fee: $499 CAD one-time —{" "}
+              </span>
               <span className="text-muted-foreground">
                 Full onboarding, customization, and integration with your existing systems.
               </span>
@@ -429,7 +446,7 @@ function FinalCTA() {
     if (!form.name.trim() || !form.clinic.trim() || !form.email.trim()) return;
     const subject = encodeURIComponent(`Demo request from ${form.name} at ${form.clinic}`);
     const body = encodeURIComponent(
-      `Hi,\n\nI'd like to book a ClinicPilot demo.\n\nName: ${form.name}\nClinic: ${form.clinic}\nEmail: ${form.email}\nPhone: ${form.phone || "Not provided"}\n\nThanks,\n${form.name}`
+      `Hi,\n\nI'd like to book a ClinicPilot demo.\n\nName: ${form.name}\nClinic: ${form.clinic}\nEmail: ${form.email}\nPhone: ${form.phone || "Not provided"}\n\nThanks,\n${form.name}`,
     );
     window.location.href = `mailto:hello@clinic-pilot.ca?subject=${subject}&body=${body}`;
   };
@@ -447,7 +464,11 @@ function FinalCTA() {
             Book a 15-minute demo. We'll show you exactly how ClinicPilot works with your clinic.
           </p>
 
-          <form onSubmit={handleSubmit} className="mx-auto mt-8 max-w-xl space-y-4 text-left" noValidate>
+          <form
+            onSubmit={handleSubmit}
+            className="mx-auto mt-8 max-w-xl space-y-4 text-left"
+            noValidate
+          >
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="name" className="block text-sm font-medium text-white/90">
@@ -535,9 +556,7 @@ function Footer() {
             <ToothLogo />
             <span className="text-lg font-bold tracking-tight">ClinicPilot</span>
           </div>
-          <p className="mt-3 text-sm text-muted-foreground">
-            AI automation for dental practices.
-          </p>
+          <p className="mt-3 text-sm text-muted-foreground">AI automation for dental practices.</p>
         </div>
         <nav className="flex flex-wrap items-start gap-x-8 gap-y-3 md:justify-end">
           {[
@@ -568,6 +587,7 @@ function Footer() {
 function Landing() {
   return (
     <div className="min-h-screen bg-background">
+      <CinematicIntro />
       <Navbar />
       <main>
         <Hero />
