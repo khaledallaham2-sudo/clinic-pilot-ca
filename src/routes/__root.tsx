@@ -77,34 +77,38 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "ClinicPilot" },
-      { name: "description", content: "ClinicPilot" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "ClinicPilot" },
-      { property: "og:description", content: "ClinicPilot" },
+      { title: "ClinicPilot — AI Automation for Dental Practices" },
+      {
+        name: "description",
+        content:
+          "Turn missed calls into booked appointments. ClinicPilot automates patient engagement, reviews, and recalls for modern Canadian dental clinics — 24/7.",
+      },
+      { name: "author", content: "ClinicPilot" },
+      { property: "og:title", content: "ClinicPilot — AI Automation for Dental Practices" },
+      {
+        property: "og:description",
+        content:
+          "AI-powered automation that grows your dental practice on autopilot — 24/7 patient engagement, fewer no-shows, more 5-star reviews.",
+      },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
-      { name: "twitter:title", content: "ClinicPilot" },
-      { name: "twitter:description", content: "ClinicPilot" },
+      { property: "og:image", content: "/og-image.jpg" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "ClinicPilot — AI Automation for Dental Practices" },
       {
-        property: "og:image",
+        name: "twitter:description",
         content:
-          "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/661df351-c0db-4400-b1c3-520d7caba993",
+          "AI-powered automation that grows your dental practice on autopilot — 24/7 patient engagement, fewer no-shows, more 5-star reviews.",
       },
-      {
-        name: "twitter:image",
-        content:
-          "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/661df351-c0db-4400-b1c3-520d7caba993",
-      },
+      { name: "twitter:image", content: "/og-image.jpg" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap",
       },
     ],
   }),
